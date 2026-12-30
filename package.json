@@ -1,0 +1,56 @@
+{
+	"name": "curlbook",
+	"version": "0.1.0",
+	"description": "WebGL2 page-curl book for manga and comic readers, with a React component",
+	"keywords": [
+		"page-flip",
+		"page-curl",
+		"flipbook",
+		"manga",
+		"comic",
+		"reader",
+		"webgl",
+		"react"
+	],
+	"license": "MIT",
+	"author": "zonkviral",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/zonkviral/curlbook.git"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./react": {
+			"types": "./dist/react.d.ts",
+			"import": "./dist/react.js"
+		}
+	},
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist",
+		"src",
+		"CHANGELOG.md"
+	],
+	"sideEffects": false,
+	"scripts": {
+		"build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc",
+		"prepublishOnly": "npm run build"
+	},
+	"peerDependencies": {
+		"react": ">=18"
+	},
+	"peerDependenciesMeta": {
+		"react": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@types/react": "^19.3.4",
+		"react": "^19.3.1",
+		"typescript": "^5.9.3"
+	}
+}
